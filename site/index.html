@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dak: email for your app and your agents</title>
+  <meta name="description" content="dak is a pay-per-use email API for developers and their AI agents. Address checks and bounce handling built in. Private beta from 1 January 2027.">
+  <link rel="canonical" href="https://dakmail.app/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#C62E2E">
+  <meta property="og:title" content="dak: email for your app and your agents">
+  <meta property="og:description" content="dak is a pay-per-use email API for developers and their AI agents. Address checks and bounce handling built in. Private beta from 1 January 2027.">
+  <meta property="og:url" content="https://dakmail.app/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="dak home">
+        <img src="/logo.svg" alt="" width="36" height="36">
+        <span class="name">dak</span><span class="bn" lang="bn">ডাক</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/sending-practices">Sending practices</a>
+        <a href="mailto:hello@dakmail.app">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Your digital post office · private beta from 1 January 2027</p>
+          <h1>Email for your app and your agents.</h1>
+          <p class="lede">dak is an email API for developers. Send sign-up, password reset, receipt and alert emails from your own domain with one API call. Every address is checked before it is sent to, and addresses that bounce or complain are never mailed again.</p>
+          <div class="actions">
+            <a class="button primary" href="mailto:hello@dakmail.app?subject=dak%20beta%20invite">Request a beta invite</a>
+            <a class="button secondary" href="/sending-practices">How we keep sending clean</a>
+          </div>
+          <p class="note">Pay only for what you send. Mail is sent through Amazon SES in Frankfurt, in the EU.</p>
+        </div>
+        <figure class="code-card">
+<pre><code><span class="tok-c"># Send one email</span>
+curl https://api.dakmail.app/v1/emails \
+  -H <span class="tok-s">"Authorization: Bearer $DAK_API_KEY"</span> \
+  -H <span class="tok-s">"Idempotency-Key: order-4821-shipped"</span> \
+  -H <span class="tok-s">"Content-Type: application/json"</span> \
+  -d <span class="tok-s">'{
+    "from": "Shop &lt;orders@yourshop.com&gt;",
+    "to": ["customer@example.com"],
+    "subject": "Your order is on its way",
+    "text": "It ships today."
+  }'</span>
+
+<span class="tok-c"># 202 Accepted</span>
+{ <span class="tok-k">"id"</span>: <span class="tok-s">"…"</span>, <span class="tok-k">"status"</span>: <span class="tok-s">"queued"</span> }</code></pre>
+          <figcaption>The API is available to invited beta accounts.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What dak does today</h2>
+        <div class="grid">
+          <div class="card">
+            <span class="tag live">Available in the beta</span>
+            <h3>Send from one API call</h3>
+            <p>One request sends to up to 50 recipients from your verified domain, now or scheduled up to 30 days ahead. Idempotency keys make retries safe.</p>
+          </div>
+          <div class="card">
+            <span class="tag live">Available in the beta</span>
+            <h3>Address checks before sending</h3>
+            <p>Every recipient is checked for valid syntax, a domain that accepts mail, disposable domains and common typos, before anything is charged.</p>
+          </div>
+          <div class="card">
+            <span class="tag live">Available in the beta</span>
+            <h3>Bounces and complaints handled</h3>
+            <p>When an address hard-bounces or its owner reports your mail as spam, dak stops sending to it for your account. That protects your reputation and everyone else's.</p>
+          </div>
+          <div class="card">
+            <span class="tag live">Available in the beta</span>
+            <h3>Pay per use</h3>
+            <p>No monthly plan and no per-seat price. You pay for the emails you send, and mail that never leaves dak is refunded automatically.</p>
+          </div>
+          <div class="card">
+            <span class="tag soon">Planned</span>
+            <h3>An MCP server for AI agents</h3>
+            <p>Your AI agents will send through the same account and the same rules, using the Model Context Protocol.</p>
+          </div>
+          <div class="card">
+            <span class="tag soon">Later</span>
+            <h3>Receiving mail</h3>
+            <p>Inbound mail for apps and agents, on your own domain, is planned after the paid launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose flush">
+        <h2>Who dak is for</h2>
+        <p>Developers and small teams who need their app's email to arrive, and who would rather pay for what they send than for a plan they don't use. dak is for transactional and expected email: messages your users asked for or need. It is not for bulk marketing to lists you don't have permission to mail, and our <a href="/acceptable-use">acceptable use policy</a> says so plainly.</p>
+        <p><strong>Why "dak"?</strong> <span lang="bn">ডাক</span> (dak) is the Bengali word for post. Mail has moved this way across Bengal for centuries; now it carries your app's mail too.</p>
+        <p>Questions, or want to join the beta? Write to <a href="mailto:hello@dakmail.app">hello@dakmail.app</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <div>dak · dakmail.app · <a href="mailto:hello@dakmail.app">hello@dakmail.app</a></div>
+        <div>dak is operated by <span class="todo">[LEGAL NAME]</span>.</div>
+      </div>
+      <nav aria-label="Legal and policies">
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/acceptable-use">Acceptable use</a>
+          <a href="/sending-practices">Sending practices</a>
+          <a href="/pricing">Pricing</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
