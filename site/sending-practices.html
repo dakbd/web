@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sending practices · dak</title>
+  <meta name="description" content="How dak handles bounces, complaints, address checks and the suppression list.">
+  <link rel="canonical" href="https://dakmail.app/sending-practices">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#C62E2E">
+  <meta property="og:title" content="Sending practices · dak">
+  <meta property="og:description" content="How dak handles bounces, complaints, address checks and the suppression list.">
+  <meta property="og:url" content="https://dakmail.app/sending-practices">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="dak home">
+        <img src="/logo.svg" alt="" width="36" height="36">
+        <span class="name">dak</span><span class="bn" lang="bn">ডাক</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/sending-practices" aria-current="page">Sending practices</a>
+        <a href="mailto:hello@dakmail.app">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap prose">
+      <h1>Sending practices</h1>
+      <p class="meta">How dak handles bounces, complaints and bad addresses. Last updated 18 December 2026.</p>
+      <p>Every dak customer shares the reputation of the systems that send their mail. One careless sender can hurt everyone's delivery. So dak checks addresses before sending, stops sending to addresses that bounce or complain, and watches each account's bounce and complaint rates.</p>
+
+      <h2>Address checks before sending</h2>
+      <p>Before a message is accepted and charged, every recipient is checked:</p>
+      <ul>
+        <li><strong>Syntax.</strong> Addresses that aren't valid email addresses are refused.</li>
+        <li><strong>Mail server.</strong> Domains that can't receive mail (no MX record and no address to fall back to, or a "null MX" that says the domain takes no mail) are refused by default.</li>
+        <li><strong>Disposable domains.</strong> Addresses at known throwaway email services get a warning.</li>
+        <li><strong>Typos.</strong> Likely typos, such as <code>gmial.com</code> for <code>gmail.com</code>, get a warning with a suggested fix.</li>
+      </ul>
+      <p>A sender can choose to send anyway past a missing mail server or a warning (for example to a brand-new domain that isn't set up yet). Invalid syntax and the suppression list can never be overridden.</p>
+
+      <h2>Bounces</h2>
+      <p>dak receives a report from Amazon SES for every bounce. When an address bounces permanently (for example, the mailbox doesn't exist), dak adds it to the sending account's suppression list. Temporary bounces, such as a full mailbox, are recorded but don't suppress the address.</p>
+
+      <h2>Complaints</h2>
+      <p>When a recipient marks a message as spam and their mail provider reports it, dak adds that address to the sending account's suppression list straight away. We don't send that account's mail to them again.</p>
+
+      <h2>The suppression list</h2>
+      <ul>
+        <li>Each account has its own list. An address suppressed for one account isn't blocked for others.</li>
+        <li>Requests that include a suppressed address are refused with the error <code>suppressed_recipient</code>, and nothing is charged.</li>
+        <li>If an address is suppressed after a message was queued but before it was sent, the message isn't sent and its charge is refunded.</li>
+        <li>No flag or setting sends to a suppressed address.</li>
+        <li>If you believe an address was suppressed by mistake (for example, the recipient fixed their mailbox), write to <a href="mailto:hello@dakmail.app">hello@dakmail.app</a> and we'll review it.</li>
+      </ul>
+
+      <h2>Bounce and complaint rates</h2>
+      <p>Every bounce and complaint is kept, so we can see each account's rates. Accounts with high bounce or complaint rates will be reviewed, and we may limit or pause their sending until the cause is fixed. We'll tell you if that happens and why.</p>
+
+      <h2>What we expect from senders</h2>
+      <ul>
+        <li>Send only to people who asked for your email or expect it, such as your own users.</li>
+        <li>Never use bought, rented or scraped lists. See our <a href="/acceptable-use">acceptable use policy</a>.</li>
+        <li>Send from a domain you control, set up with the DNS records we give you (SPF, DKIM and DMARC).</li>
+        <li>Where email isn't strictly transactional, include a clear way to unsubscribe and honour it promptly.</li>
+      </ul>
+
+      <h2>Reporting abuse</h2>
+      <p>If you received unwanted mail sent through dak, forward it with its full headers to <a href="mailto:hello@dakmail.app?subject=Abuse%20report">hello@dakmail.app</a>. We look at every report.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <div>dak · dakmail.app · <a href="mailto:hello@dakmail.app">hello@dakmail.app</a></div>
+        <div>dak is operated by <span class="todo">[LEGAL NAME]</span>.</div>
+      </div>
+      <nav aria-label="Legal and policies">
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/acceptable-use">Acceptable use</a>
+          <a href="/sending-practices">Sending practices</a>
+          <a href="/pricing">Pricing</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
