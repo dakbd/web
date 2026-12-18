@@ -38,4 +38,4 @@ To preview locally: `python3 -m http.server -d site 8000`, then open http://loca
 
 ## Docs
 
-The reasoning and open questions are in [dakbd/docs design/0003](https://github.com/dakbd/docs/blob/main/design/0003-landing-page.md). The repo name can be changed in GitHub settings; Cloudflare Pages follows a rename.
+The reasoning and open questions are in [dakbd/docs design/0003](https://github.com/dakbd/docs/blob/main/design/0003-landing-page.md). The repo name `web` can be changed in GitHub settings; rename it before connecting Cloudflare Pages.
